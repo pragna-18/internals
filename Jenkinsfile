@@ -20,6 +20,13 @@ pipeline {
             }
         }
 
+        stage('Check Docker Availability') {
+            steps {
+                bat 'where docker'
+                bat 'docker --version'
+            }
+        }
+
         stage('Build Docker Image') {
             steps {
                 bat 'docker build -t %IMAGE_NAME%:latest .'
